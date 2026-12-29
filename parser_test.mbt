@@ -222,7 +222,8 @@ test "parse/error_unexpected_equal" {
 }
 
 ///|
-test "panic parse/error_empty_section_name" {
+#panic
+test "parse/error_empty_section_name" {
   let input = "[]\nkey=value"
   ignore(@ini.parse(input))
 }

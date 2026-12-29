@@ -487,20 +487,23 @@ test "IniParseState::process_char/start_phase" {
 }
 
 ///|
-test "panic IniParseState::process_char/invalid_equal_sign" {
+#panic
+test "IniParseState::process_char/invalid_equal_sign" {
   let state = IniParseState::new()
   ignore(state.process_char('='))
 }
 
 ///|
-test "panic IniParseState::process_char/unclosed_section" {
+#panic
+test "IniParseState::process_char/unclosed_section" {
   let state = IniParseState::new()
   let state = state.process_char('[')
   ignore(state.process_char('\n'))
 }
 
 ///|
-test "panic IniParseState::process_char/unexpected_equal_sign" {
+#panic
+test "IniParseState::process_char/unexpected_equal_sign" {
   let state = IniParseState::new()
   ignore(state.process_char('='))
 }
@@ -529,7 +532,8 @@ test "IniParseState::process_char/global_section_edge_cases" {
 }
 
 ///|
-test "panic IniParseState::process_char/unclosed_section_newline" {
+#panic
+test "IniParseState::process_char/unclosed_section_newline" {
   let state = IniParseState::new()
   ignore(state.process_char('['))
   ignore(state.process_char('\n'))
@@ -544,7 +548,8 @@ test "IniParseState::handle_start/reading_section" {
 }
 
 ///|
-test "panic IniParseState::handle_start/unexpected_equal_sign" {
+#panic
+test "IniParseState::handle_start/unexpected_equal_sign" {
   let state = IniParseState::new()
   ignore(state.handle_start('='))
 }
@@ -576,7 +581,8 @@ test "IniParseState::handle_section_char/basic" {
 }
 
 ///|
-test "panic IniParseState::handle_section_char/empty_section" {
+#panic
+test "IniParseState::handle_section_char/empty_section" {
   let state = IniParseState::new()
   ignore(state.handle_section_char(']'))
 }
@@ -661,7 +667,8 @@ test "IniParseState::handle_key_char/basic" {
 }
 
 ///|
-test "panic IniParseState::handle_key_char/empty_buffer" {
+#panic
+test "IniParseState::handle_key_char/empty_buffer" {
   let state = IniParseState::new()
   ignore(state.handle_key_char('='))
 }
@@ -720,21 +727,24 @@ test "IniParseState::handle_key_char/comment_in_key" {
 }
 
 ///|
-test "panic IniParseState::handle_value_char/quote_not_closed_nl" {
+#panic
+test "IniParseState::handle_value_char/quote_not_closed_nl" {
   let state = IniParseState::new()
   let state = state.handle_value_char('\n')
   ignore(state)
 }
 
 ///|
-test "panic IniParseState::handle_value_char/quote_not_closed_comment" {
+#panic
+test "IniParseState::handle_value_char/quote_not_closed_comment" {
   let state = IniParseState::new()
   let state = state.handle_value_char(';')
   ignore(state)
 }
 
 ///|
-test "panic IniParseState::handle_value_char/quote_mismatch_single_double" {
+#panic
+test "IniParseState::handle_value_char/quote_mismatch_single_double" {
   let state = IniParseState::new()
   let state = state.parse("[section]\nkey=")
   let state = state.handle_value_char('"')
@@ -743,7 +753,8 @@ test "panic IniParseState::handle_value_char/quote_mismatch_single_double" {
 }
 
 ///|
-test "panic IniParseState::handle_value_char/quote_mismatch_double_single" {
+#panic
+test "IniParseState::handle_value_char/quote_mismatch_double_single" {
   let state = IniParseState::new()
   let state = state.parse("[section]\nkey=")
   let state = state.handle_value_char('\'')
@@ -790,7 +801,8 @@ test "IniParseState::commit_value/basic" {
 }
 
 ///|
-test "panic IniParseState::commit_value/no_section" {
+#panic
+test "IniParseState::commit_value/no_section" {
   let state = IniParseState::new()
   state.ctx.buffer.write_string("value")
   ignore(state.commit_value())

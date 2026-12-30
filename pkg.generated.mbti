@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbit-community/ini"
 
 // Values
@@ -6,12 +6,12 @@ pub fn parse(String, is_case_sensitive? : Bool) -> IniFile raise IniParseError
 
 // Errors
 pub suberror IniParseError {
-  UnexpectedEqualSign(line~ : Int, col~ : Int)
-  EmptySection(line~ : Int, col~ : Int)
-  UnclosedSection(line~ : Int, col~ : Int)
-  ValueWithoutSection(line~ : Int, col~ : Int)
-  QuoteMismatch(line~ : Int, col~ : Int)
-  QuoteNotClosed(line~ : Int, col~ : Int)
+  UnexpectedEqualSign(line~ : Int32, col~ : Int32)
+  EmptySection(line~ : Int32, col~ : Int32)
+  UnclosedSection(line~ : Int32, col~ : Int32)
+  ValueWithoutSection(line~ : Int32, col~ : Int32)
+  QuoteMismatch(line~ : Int32, col~ : Int32)
+  QuoteNotClosed(line~ : Int32, col~ : Int32)
 }
 
 // Types and methods

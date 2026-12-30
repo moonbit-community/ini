@@ -1,8 +1,9 @@
 ///|
+#derive(Eq, Hash)
 priv enum Section {
   Global
   NamedSection(String)
-} derive(Eq, Hash)
+}
 
 ///|
 /// Renders the section the way `derive(Show)` used to, so the derived output
@@ -15,10 +16,12 @@ impl Show for Section with fn to_string(self) {
 }
 
 ///|
-priv struct Key(String) derive(Eq, Hash)
+#derive(Eq, Hash)
+priv struct Key(String)
 
 ///|
-priv struct Value(String) derive(Debug)
+#derive(Debug)
+priv struct Value(String)
 
 ///|
 /// Renders the value the way `derive(Show)` used to, so the derived output

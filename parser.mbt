@@ -280,7 +280,7 @@ fn IniParseState::handle_value_char(
         state.left -= 1
         if state.left == 0 {
           // it must be 4 digits hex
-          let code = try! @string.parse_int(state.hex.to_string(), base=16)
+          let code = try! @string.parse_int(state.hex.to_string(), radix=16)
           self.ctx.buffer.write_char(Int32::unsafe_to_char(code))
           self.escape_state = EscapeState::None
           self.last_char_is_backslash = false
@@ -487,25 +487,31 @@ test "IniParseState::process_char/start_phase" {
 }
 
 ///|
-#panic
 test "IniParseState::process_char/invalid_equal_sign" {
   let state = IniParseState::new()
-  ignore(state.process_char('='))
+  assert_true(
+    (Ok(state.process_char('=')) catch { e => Err(e) })
+    is Err(IniParseError::UnexpectedEqualSign(..)),
+  )
 }
 
 ///|
-#panic
 test "IniParseState::process_char/unclosed_section" {
   let state = IniParseState::new()
   let state = state.process_char('[')
-  ignore(state.process_char('\n'))
+  assert_true(
+    (Ok(state.process_char('\n')) catch { e => Err(e) })
+    is Err(IniParseError::UnclosedSection(..)),
+  )
 }
 
 ///|
-#panic
 test "IniParseState::process_char/unexpected_equal_sign" {
   let state = IniParseState::new()
-  ignore(state.process_char('='))
+  assert_true(
+    (Ok(state.process_char('=')) catch { e => Err(e) })
+    is Err(IniParseError::UnexpectedEqualSign(..)),
+  )
 }
 
 ///|
@@ -532,11 +538,13 @@ test "IniParseState::process_char/global_section_edge_cases" {
 }
 
 ///|
-#panic
 test "IniParseState::process_char/unclosed_section_newline" {
   let state = IniParseState::new()
   ignore(state.process_char('['))
-  ignore(state.process_char('\n'))
+  assert_true(
+    (Ok(state.process_char('\n')) catch { e => Err(e) })
+    is Err(IniParseError::UnclosedSection(..)),
+  )
 }
 
 ///|
@@ -548,10 +556,12 @@ test "IniParseState::handle_start/reading_section" {
 }
 
 ///|
-#panic
 test "IniParseState::handle_start/unexpected_equal_sign" {
   let state = IniParseState::new()
-  ignore(state.handle_start('='))
+  assert_true(
+    (Ok(state.handle_start('=')) catch { e => Err(e) })
+    is Err(IniParseError::UnexpectedEqualSign(..)),
+  )
 }
 
 ///|
@@ -581,10 +591,12 @@ test "IniParseState::handle_section_char/basic" {
 }
 
 ///|
-#panic
 test "IniParseState::handle_section_char/empty_section" {
   let state = IniParseState::new()
-  ignore(state.handle_section_char(']'))
+  assert_true(
+    (Ok(state.handle_section_char(']')) catch { e => Err(e) })
+    is Err(IniParseError::EmptySection(..)),
+  )
 }
 
 ///|
@@ -667,10 +679,12 @@ test "IniParseState::handle_key_char/basic" {
 }
 
 ///|
-#panic
 test "IniParseState::handle_key_char/empty_buffer" {
   let state = IniParseState::new()
-  ignore(state.handle_key_char('='))
+  assert_true(
+    (Ok(state.handle_key_char('=')) catch { e => Err(e) })
+    is Err(IniParseError::UnexpectedEqualSign(..)),
+  )
 }
 
 ///|
@@ -727,39 +741,43 @@ test "IniParseState::handle_key_char/comment_in_key" {
 }
 
 ///|
-#panic
 test "IniParseState::handle_value_char/quote_not_closed_nl" {
   let state = IniParseState::new()
-  let state = state.handle_value_char('\n')
-  ignore(state)
+  assert_true(
+    (Ok(state.handle_value_char('\n')) catch { e => Err(e) })
+    is Err(IniParseError::QuoteNotClosed(..)),
+  )
 }
 
 ///|
-#panic
 test "IniParseState::handle_value_char/quote_not_closed_comment" {
   let state = IniParseState::new()
-  let state = state.handle_value_char(';')
-  ignore(state)
+  assert_true(
+    (Ok(state.handle_value_char(';')) catch { e => Err(e) })
+    is Err(IniParseError::QuoteNotClosed(..)),
+  )
 }
 
 ///|
-#panic
 test "IniParseState::handle_value_char/quote_mismatch_single_double" {
   let state = IniParseState::new()
   let state = state.parse("[section]\nkey=")
   let state = state.handle_value_char('"')
-  let state = state.handle_value_char('\'')
-  ignore(state)
+  assert_true(
+    (Ok(state.handle_value_char('\'')) catch { e => Err(e) })
+    is Err(IniParseError::QuoteMismatch(..)),
+  )
 }
 
 ///|
-#panic
 test "IniParseState::handle_value_char/quote_mismatch_double_single" {
   let state = IniParseState::new()
   let state = state.parse("[section]\nkey=")
   let state = state.handle_value_char('\'')
-  let state = state.handle_value_char('"')
-  ignore(state)
+  assert_true(
+    (Ok(state.handle_value_char('"')) catch { e => Err(e) })
+    is Err(IniParseError::QuoteMismatch(..)),
+  )
 }
 
 ///|
@@ -801,11 +819,13 @@ test "IniParseState::commit_value/basic" {
 }
 
 ///|
-#panic
 test "IniParseState::commit_value/no_section" {
   let state = IniParseState::new()
   state.ctx.buffer.write_string("value")
-  ignore(state.commit_value())
+  assert_true(
+    (Ok(state.commit_value()) catch { e => Err(e) })
+    is Err(IniParseError::ValueWithoutSection(..)),
+  )
 }
 
 ///|

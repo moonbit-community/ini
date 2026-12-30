@@ -222,9 +222,12 @@ test "parse/error_unexpected_equal" {
 }
 
 ///|
-test "panic parse/error_empty_section_name" {
+test "parse/error_empty_section_name" {
   let input = "[]\nkey=value"
-  ignore(@ini.parse(input))
+  assert_true(
+    (Ok(@ini.parse(input)) catch { e => Err(e) })
+    is Err(@ini.IniParseError::EmptySection(..)),
+  )
 }
 
 ///|
